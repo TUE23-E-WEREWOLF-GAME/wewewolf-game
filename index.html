@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>狼人殺四人局</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mood="night">
+<div class="app">
+  <header class="top">
+    <h1>狼人殺<small>四人局</small></h1>
+    <div class="actions"><button class="link-btn" id="fxBtn" type="button" aria-pressed="true">3D 開</button><button class="link-btn" id="resetBtn" type="button">重開</button><button class="link-btn" id="rulesBtn" type="button">規則</button></div>
+  </header>
+  <div class="stagewin" id="win" role="img" aria-label="3D 墓園場景，四位玩家站成一排">
+    <canvas id="gl"></canvas>
+    <div class="tags" id="tags"></div>
+  </div>
+  <main id="stage" aria-live="polite"></main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="rules" aria-labelledby="rulesTitle">
+  <h2 id="rulesTitle">牌與規則</h2>
+  <div class="rule"><img src="img/wolf.webp" alt="狼人牌"><div><h3>狼人牌（1 張）</h3><p>夜晚時與同陣營隊友共同指定擊殺一名玩家。</p></div></div>
+  <div class="rule"><img src="img/witch.webp" alt="女巫牌"><div><h3>女巫牌（1 張）</h3><p>擁有解藥和毒藥各一瓶（消耗品），夜晚時可選擇一項使用。首夜可自救。</p></div></div>
+  <div class="rule"><img src="img/villager.webp" alt="平民牌"><div><h3>平民牌（2 張）</h3><p>無特殊能力，請在白天時透過大家的發言與投票找出隱藏的狼人。</p></div></div>
+  <p class="win"><b>邪惡陣營（狼人）</b>：存活狼人數大於等於存活好人數即獲勝。<br><b>正義陣營</b>：淘汰全部狼人即獲勝。</p>
+  <p class="win">投票時可以選擇棄票，棄票不計入任何人的票數；所有人都棄票則本輪無人出局。</p>
+  <p class="win">平票時，只有平票者再發言一次，並針對他們重新投票；再次平票則無人出局。</p>
+  <button class="btn block" id="rulesClose" type="button">關上</button>
+</dialog>
+
+<script src="engine3d.js"></script>
+<script src="scene3d.js"></script>
+<script src="game.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
