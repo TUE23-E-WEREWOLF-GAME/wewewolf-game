@@ -1,0 +1,15 @@
+# Render Blueprint：在 Render 選「New → Blueprint」並連結這個 GitHub 倉庫即可自動建立服務
+services:
+  - type: web
+    name: werewolf-4p
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    # 牌局狀態由前端帶來回傳，後端無狀態，所以可以放心使用多個 worker
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
